@@ -1,26 +1,119 @@
 @import "tailwindcss";
 
+@theme {
+  /* Brand palette — Vedic agriculture: deep leaf greens, earth, golden harvest */
+  --color-leaf-50: #f1f9ef;
+  --color-leaf-100: #ddf0d8;
+  --color-leaf-200: #bce0b3;
+  --color-leaf-300: #91cb84;
+  --color-leaf-400: #66b056;
+  --color-leaf-500: #459438;
+  --color-leaf-600: #34772a;
+  --color-leaf-700: #2a5d24;
+  --color-leaf-800: #244a20;
+  --color-leaf-900: #1f3e1d;
+  --color-leaf-950: #0d220c;
+
+  --color-earth-50: #faf6f0;
+  --color-earth-100: #f1e7d6;
+  --color-earth-200: #e3ccad;
+  --color-earth-300: #d2ab7c;
+  --color-earth-400: #c28b53;
+  --color-earth-500: #b6743f;
+  --color-earth-600: #a05e34;
+  --color-earth-700: #82482d;
+  --color-earth-800: #6b3c2a;
+  --color-earth-900: #593326;
+  --color-earth-950: #311912;
+
+  --color-gold-50: #fdfbe9;
+  --color-gold-100: #fbf6c5;
+  --color-gold-200: #f8ec8e;
+  --color-gold-300: #f3da4f;
+  --color-gold-400: #edc41f;
+  --color-gold-500: #ddab12;
+  --color-gold-600: #bf850d;
+  --color-gold-700: #98610f;
+  --color-gold-800: #7e4d14;
+  --color-gold-900: #6b3f17;
+
+  --color-background: #fcfdf9;
+  --color-foreground: #1a2418;
+
+  --font-sans: var(--font-noto-sans), var(--font-noto-deva), ui-sans-serif, system-ui, sans-serif;
+  --font-deva: var(--font-noto-deva), var(--font-noto-sans), sans-serif;
+
+  --radius-4xl: 2rem;
+}
+
 :root {
-  --background: #ffffff;
-  --foreground: #171717;
+  --background: #fcfdf9;
+  --foreground: #1a2418;
 }
 
-@theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
-}
-
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
-  }
+html {
+  scroll-behavior: smooth;
 }
 
 body {
   background: var(--background);
   color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+  font-family: var(--font-sans);
+  -webkit-font-smoothing: antialiased;
+}
+
+/* Devanagari text helper */
+.font-deva {
+  font-family: var(--font-deva);
+}
+
+/* Subtle grain / field-pattern utility */
+.bg-field {
+  background-image:
+    radial-gradient(circle at 1px 1px, rgba(52, 119, 42, 0.08) 1px, transparent 0);
+  background-size: 22px 22px;
+}
+
+.text-balance {
+  text-wrap: balance;
+}
+
+@keyframes fade-up {
+  from {
+    opacity: 0;
+    transform: translateY(16px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.animate-fade-up {
+  animation: fade-up 0.6s ease-out both;
+}
+
+@keyframes float-slow {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-10px); }
+}
+
+.animate-float {
+  animation: float-slow 4s ease-in-out infinite;
+}
+
+/* Custom scrollbar */
+::-webkit-scrollbar {
+  width: 10px;
+  height: 10px;
+}
+::-webkit-scrollbar-track {
+  background: var(--color-leaf-50);
+}
+::-webkit-scrollbar-thumb {
+  background: var(--color-leaf-300);
+  border-radius: 999px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: var(--color-leaf-400);
 }
